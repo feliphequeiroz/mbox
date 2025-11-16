@@ -1,0 +1,91 @@
+# ===== PRIVADO - NUNCA COMITAR =====
+# Arquivos de email (contêm dados pessoais/privados)
+*.mbox
+*.eml
+*.mail
+
+# Dados sensíveis
+email_data.json
+contacts.vcf
+**/Starred*
+**/Takeout*
+**/*signature*
+
+# Informações pessoais
+*.csv
+*.xls
+*.xlsx
+**/usuario/*
+**/user/*
+
+# ===== PYTHON =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# ===== IDE & EDITOR =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.AppleDouble
+.LSOverride
+*.sublime-project
+*.sublime-workspace
+
+# ===== OS =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ===== NODE (se aplicável) =====
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ===== AMBIENTE =====
+.env
+.env.local
+.env.*.local
+config.local.py
+
+# ===== LOGS & TMP =====
+*.log
+*.pot
+*.mo
+tmp/
+temp/
+.cache/
+
+# ===== CUSTOM =====
+# Adicione seus próprios arquivos aqui que não devem ser commitados
