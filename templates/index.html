@@ -8,7 +8,14 @@
         body { font-family: sans-serif; }
         table { border-collapse: collapse; width: 100%; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
+        th { 
+            background-color: #f2f2f2;
+            cursor: pointer;
+            user-select: none;
+        }
+        th:hover {
+            background-color: #e8e8e8;
+        }
         tr:hover { background-color: #f5f5f5; }
         .email-body { display: none; }
     </style>
@@ -23,10 +30,10 @@
     <table>
         <thead>
             <tr>
-                <th>From</th>
-                <th>To</th>
-                <th>Subject</th>
-                <th>Date</th>
+                <th data-column="0" data-order="desc">From</th>
+                <th data-column="1" data-order="desc">To</th>
+                <th data-column="2" data-order="desc">Subject</th>
+                <th data-column="3" data-order="desc">Date</th>
             </tr>
         </thead>
         <tbody>
@@ -40,5 +47,56 @@
             {% endfor %}
         </tbody>
     </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const table = document.querySelector('table');
+            const headers = table.querySelectorAll('th');
+            const tbody = table.querySelector('tbody');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const columnIndex = header.dataset.column;
+                    const order = header.dataset.order;
+                    const rows = Array.from(tbody.querySelectorAll('tr'));
+
+                    const sortedRows = rows.sort((a, b) => {
+                        const aText = a.querySelector(`td:nth-child(${parseInt(columnIndex) + 1})`).textContent.trim();
+                        const bText = b.querySelector(`td:nth-child(${parseInt(columnIndex) + 1})`).textContent.trim();
+                        
+                        let aValue = aText;
+                        let bValue = bText;
+
+                        // Special handling for date column
+                        if (columnIndex === '3') {
+                            try {
+                                aValue = new Date(aText).getTime();
+                                bValue = new Date(bText).getTime();
+                            } catch (e) {
+                                // Fallback to string comparison if date parsing fails
+                                aValue = aText;
+                                bValue = bText;
+                            }
+                        }
+
+                        if (order === 'desc') {
+                            return aValue > bValue ? 1 : -1;
+                        } else {
+                            return bValue > aValue ? 1 : -1;
+                        }
+                    });
+
+                    // Toggle order for next click
+                    header.dataset.order = (order === 'desc') ? 'asc' : 'desc';
+
+                    // Re-append sorted rows
+                    tbody.innerHTML = '';
+                    sortedRows.forEach(row => {
+                        tbody.appendChild(row);
+                    });
+                });
+            });
+        });
+    </script>
 </body>
 </html>

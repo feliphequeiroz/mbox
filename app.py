@@ -28,17 +28,22 @@ def email(email_id):
     """
     Renders a single email.
     """
-    full_message = parser.get_full_message(email_id)
-    if full_message:
-        email_data = {
-            "from": full_message["from"],
-            "to": full_message["to"],
-            "subject": full_message["subject"],
-            "date": full_message["date"],
-            "body": parser.get_email_body(full_message)
-        }
-        return render_template("email.html", email=email_data)
-    return "Email not found", 404
+    message_info = parser.get_message_info(email_id)
+    if not message_info:
+        return "Email not found", 404
+
+    message_bytes = parser.get_full_message_bytes(email_id)
+    if not message_bytes:
+        return "Could not read email content", 404
+        
+    email_data = {
+        "from": message_info["from"],
+        "to": message_info["to"],
+        "subject": message_info["subject"],
+        "date": message_info["date"],
+        "body": parser.get_email_body(message_bytes)
+    }
+    return render_template("email.html", email=email_data)
 
 if __name__ == "__main__":
     app.run(debug=True)
